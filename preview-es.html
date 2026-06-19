@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Vista Previa · Deja de Regalar Tu Trabajo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;height:100dvh;overflow:hidden;background:#fbf9f8;color:#1b1c1c;font-family:'Plus Jakarta Sans',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#book{position:relative;width:100%;height:100%;overflow:hidden}
+.s{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;transform:translateY(100%);transition:transform 0.46s cubic-bezier(0.4,0,0.2,1);will-change:transform;background:#fbf9f8}
+.s.s--active{transform:translateY(0)}
+.s.s--past{transform:translateY(-100%)}
+.s--dark{background:#303031;color:#f2f0f0}
+.s--cream{background:#f5f3f3;color:#1b1c1c}
+.s--sand{background:#efeded;color:#1b1c1c}
+.s-body{width:100%;max-width:520px;margin:0 auto;padding:calc(84px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(100px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:flex-start}
+#s1 .s-body{height:100%;justify-content:center;padding-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
+#s4 .s-body{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.top-bar{position:fixed;top:0;left:0;right:0;height:4px;background:#efeded;z-index:100;pointer-events:none}
+.top-fill{height:100%;background:#d4ff00;transition:width 0.4s;width:0%}
+#ctr{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:calc(24px + env(safe-area-inset-right,0px));font-size:12px;font-weight:700;letter-spacing:0.05em;z-index:90;pointer-events:none;transition:color 0.3s}
+.cl{color:rgba(255,255,255,0.4)}
+.cd{color:#757a60}
+.eyebrow{font-size:18px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#757a60;margin-bottom:8px}
+.s--dark .eyebrow{color:#dcd9d8}
+.h1{font-size:52px;font-weight:500;line-height:1.15;letter-spacing:-0.02em;margin-bottom:16px;color:#1b1c1c}
+.s--dark .h1{color:#ffffff}
+#s1 .h1{font-size:46px;font-weight:300;line-height:1.1;letter-spacing:-0.03em}
+.opener{font-size:18px;font-weight:400;font-style:italic;line-height:1.6;color:#536600;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #c5c9ac}
+.s--dark .opener{color:#b0d500}
+.body{font-size:16px;line-height:1.6;color:#444932}
+.body p{margin-bottom:16px}
+.body strong{color:#1b1c1c;font-weight:700}
+.rule{width:48px;height:3px;background:#d4ff00;margin:24px 0}
+.pivot{border-left:4px solid #d4ff00;padding:18px;margin:24px 0;background:#ffffff;border-radius:0 12px 12px 0;font-size:16px;line-height:1.6;color:#1b1c1c;border-top:1px solid #e4e2e2;border-right:1px solid #e4e2e2;border-bottom:1px solid #e4e2e2}
+.checks{display:flex;flex-direction:column;gap:12px;margin:24px 0}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:14px;background:#ffffff;border:1px solid #e4e2e2;border-radius:12px}
+.chk .dot{width:22px;height:22px;border-radius:6px;background:#d4ff00;color:#1b1c1c;font-size:12px;font-weight:900;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.stat-row{display:flex;gap:12px;margin:24px 0;flex-wrap:wrap}
+.stat{background:#ffffff;border-radius:12px;padding:18px;flex:1;min-width:140px;border:1px solid #e4e2e2}
+.stat-num{font-size:32px;font-weight:400;color:#536600;letter-spacing:-0.02em}
+.stat-lbl{font-size:13px;color:#444932;line-height:1.5;margin-top:4px}
+.hook{display:none}
+/* NAV */
+#nav-bar{position:fixed;bottom:0;left:0;right:0;height:calc(68px + env(safe-area-inset-bottom,0px));background:rgba(251,249,248,0.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(0,0,0,0.07);z-index:89;pointer-events:none}
+#nav-prev,#nav-next{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:100;padding:10px 20px;font-size:11px;font-weight:700;text-transform:uppercase;border:none;border-radius:99px;cursor:pointer;transition:all 0.2s}
+#nav-prev{left:calc(16px + env(safe-area-inset-left,0px))}
+#nav-next{left:50%;transform:translateX(-50%);background:#d4ff00;color:#1a1a1a;box-shadow:0 4px 12px rgba(212,255,0,0.2)}
+#nav-next:active{transform:translateX(-50%) scale(0.95)}
+#nav-prev.cl{background:rgba(255,255,255,0.15);color:white}
+#nav-prev.cd{background:rgba(0,0,0,0.06);color:#1b1c1c;border:1px solid #e4e2e2}
+#nav-prev[hidden]{display:none}
+/* ANIM */
+.anim{opacity:0;transform:translateY(14px);transition:opacity 0.45s cubic-bezier(0.215,0.610,0.355,1),transform 0.45s cubic-bezier(0.215,0.610,0.355,1);will-change:opacity,transform}
+.anim.d1{transition-delay:0.04s}
+.anim.d2{transition-delay:0s}
+.anim.d3{transition-delay:0.20s}
+.anim.d4{transition-delay:0.28s}
+.s.visible .anim{opacity:1;transform:translateY(0)}
+/* BADGE PREVIEW */
+.preview-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(212,255,0,0.15);border:1px solid #d4ff00;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#536600;margin-bottom:20px}
+/* PAYWALL SCREEN */
+#s4{background:#1c1b19}
+#s4 .s-body{justify-content:flex-start}
+.pw-label{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px}
+.pw-title{font-size:38px;font-weight:300;line-height:1.1;letter-spacing:-0.03em;color:#ffffff;margin-bottom:8px}
+.pw-sub{font-size:15px;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:28px}
+.pw-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.pw-item{display:flex;align-items:flex-start;gap:12px;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px}
+.pw-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.pw-item-title{font-size:13px;font-weight:700;color:#ffffff;margin-bottom:2px}
+.pw-item-desc{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5}
+.pw-cta{display:block;width:100%;padding:16px;background:#d4ff00;color:#1a1a1a;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;border:none;border-radius:14px;cursor:pointer;text-align:center;text-decoration:none;transition:all 0.2s;margin-bottom:12px}
+.pw-cta:active{transform:scale(0.97);background:#b0d500}
+.pw-price{text-align:center;font-size:13px;color:rgba(255,255,255,0.3);margin-bottom:24px}
+.pw-price strong{color:rgba(255,255,255,0.6)}
+.pw-footer{text-align:center;font-size:11px;color:rgba(255,255,255,0.2);border-top:1px solid rgba(255,255,255,0.08);padding-top:20px}
+</style>
+</head>
+<body>
+
+<div class="top-bar"><div class="top-fill" id="prog"></div></div>
+<div class="cl" id="ctr">1 / 3</div>
+<button class="cl" hidden id="nav-prev" onclick="navigate(-1)">← Atrás</button>
+<button class="cl" id="nav-next" onclick="navigate(1)">Siguiente →</button>
+<div id="nav-bar"></div>
+
+<div id="book">
+
+<!-- S1: COVER -->
+<section class="s s--dark" id="s1">
+  <div class="s-body">
+    <div class="preview-badge anim d1">✦ Vista previa gratuita</div>
+    <div class="eyebrow anim d1" style="opacity:.28">Playbook Guy · 2026</div>
+    <div class="h1 anim d2">Deja de Regalar<br/>Tu Trabajo</div>
+    <div class="eyebrow anim d2" style="opacity:0.58;text-transform:none;">La guía que te enseña a cobrar lo que tu trabajo realmente vale</div>
+    <div class="rule anim d3"></div>
+    <div class="anim d3" style="font-size:18px;font-weight:400;line-height:1.8;opacity:0.95">
+      "Cada vez que bajas tu precio,<br/>no estás siendo <em style="color:#d4ff00;font-style:normal;font-weight:700">humilde</em>.<br/>Estás regalando tu trabajo."
+    </div>
+  </div>
+</section>
+
+<!-- S2: PARA QUIÉN -->
+<section class="s s--cream" id="s2">
+  <div class="s-body">
+    <div class="opener anim d1">"Si alguna vez has dicho tu precio y, en el mismo suspiro, has sentido ganas de pedir perdón — este playbook está escrito exactamente para ese momento."</div>
+    <div class="eyebrow anim d1">01 · Para quién es esto</div>
+    <div class="h1 anim d2">¿Te suena<br/>familiar?</div>
+    <div class="checks anim d4">
+      <div class="chk"><div class="dot">✓</div><span>Eres diseñador, estratega, redactor, o cualquier creativo que vende su conocimiento como servicio.</span></div>
+      <div class="chk"><div class="dot">✓</div><span>Sabes que eres bueno en lo que haces. Pero cada vez que dices tu número, algo dentro de ti tiembla.</span></div>
+      <div class="chk"><div class="dot">✓</div><span>Has aceptado proyectos por debajo de tu tarifa <strong>"solo por esta vez"</strong> — y eso se convirtió en la norma.</span></div>
+      <div class="chk"><div class="dot">✓</div><span>Ves a otros cobrar el doble y no entiendes por qué. (Spoiler: no es porque sean mejores que tú).</span></div>
+    </div>
+    <div class="stat-row anim d4">
+      <div class="stat"><div class="stat-num">5×</div><div class="stat-lbl">Un solo proyecto bien cobrado puede equivaler a lo que un empleado gana en un trimestre.</div></div>
+      <div class="stat"><div class="stat-num">73%</div><div class="stat-lbl">de los freelancers creativos cobran por debajo de su valor real de mercado.*</div></div>
+    </div>
+    <div class="body anim d4"><p style="font-size:11.5px;color:#757a60">* Freelancers Union &amp; Upwork, Freelancing in America, 2022.</p></div>
+  </div>
+</section>
+
+<!-- S3: LA CONFESIÓN -->
+<section class="s s--sand" id="s3">
+  <div class="s-body">
+    <div class="opener anim d1">"Pasé cinco años cobrando menos de lo que valía. No por humildad. Sino por la necesidad de que alguien — ajeno a mí — me confirmara que mi trabajo servía para algo."</div>
+    <div class="eyebrow anim d1">02 · La confesión</div>
+    <div class="h1 anim d2">El número que lo<br/>cambió todo</div>
+    <div class="body anim d3">
+      <p>Durante cinco años, cedí. Cada vez que un cliente decía "es muy caro", yo lo tomaba como un veredicto sobre mi talento — no como una táctica de negociación. Y bajaba el precio. Siempre. "Podemos hacer algo más simple". Pero terminaba entregando el proyecto completo de todos modos. <strong>Solo por cerrar el trato. Solo por sentirme aceptado.</strong></p>
+      <p>Lo más difícil de admitir: no cedía por necesidad económica. Cedía porque necesitaba su aprobación más que su dinero.</p>
+    </div>
+    <div class="pivot anim d4">
+      Hasta que un día presupuesté un 500% por encima de mi tarifa habitual. Me temblaba la voz. Dijeron que no. Pero en ese rechazo descubrí algo inesperado: pude bajar a un 300% por encima. Y esa segunda oferta se cerró. <strong>Con una confianza que nunca antes había sentido en una mesa de negociación.</strong>
+    </div>
+    <div class="body anim d4">
+      <p>Me di cuenta de algo: si para mí no es un gran negocio, para el cliente tampoco lo será. Cambió mi lenguaje. Mi presentación. Mis propuestas. Empecé a preguntarme: ¿cómo se ve, cómo habla y cómo se comporta alguien que cobra lo que yo quiero cobrar? Y lo construí desde ahí.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S4: PAYWALL -->
+<section class="s" id="s4">
+  <div class="s-body">
+    <div class="pw-label anim d1">✦ Continúa en el playbook completo</div>
+    <div class="pw-title anim d2">Lo que sigue<br/>cambia todo.</div>
+    <div class="pw-sub anim d2">Tienes el diagnóstico. Ahora viene el sistema, las palabras exactas y el número que vas a defender.</div>
+    <div class="pw-list anim d4">
+      <div class="pw-item">
+        <div class="pw-icon">🧠</div>
+        <div>
+          <div class="pw-item-title">Por qué te tiembla la voz — neurociencia real</div>
+          <div class="pw-item-desc">El efecto anclaje, Kahneman, Ariely. No es un defecto tuyo — es un mecanismo que puedes hackear.</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-icon">⚙️</div>
+        <div>
+          <div class="pw-item-title">El sistema de 3 capas para cobrar bien</div>
+          <div class="pw-item-desc">Ancla alta, replanteamiento sistémico y estructura. 50 años de evidencia científica detrás.</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-icon">📋</div>
+        <div>
+          <div class="pw-item-title">3 scripts copiables — para cada situación</div>
+          <div class="pw-item-desc">"No tenemos presupuesto", "es muy caro", oferta a la baja. Palabras exactas, listas para usar.</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-icon">🧮</div>
+        <div>
+          <div class="pw-item-title">Tu calculadora de tarifa real</div>
+          <div class="pw-item-desc">Ingresa tus datos y obtén tu tarifa mínima, tu precio ancla y tus cuotas de pago.</div>
+        </div>
+      </div>
+      <div class="pw-item">
+        <div class="pw-icon">✅</div>
+        <div>
+          <div class="pw-item-title">El checklist que mantiene tu voz firme</div>
+          <div class="pw-item-desc">7 cosas que, en orden, convierten cobrar bien en una conversación — no en un acto de valentía.</div>
+        </div>
+      </div>
+    </div>
+    <a class="pw-cta anim d4" href="https://playbookster.gumroad.com/l/pricing-confidence-playbook" target="_blank">Obtener el playbook completo →</a>
+    <div class="pw-price anim d4"><strong>$3.99 USD</strong> · Acceso inmediato · Sin suscripción</div>
+    <div class="pw-footer anim d4">Playbook Guy · 2026 · Read &amp; Play format</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const secs=[...document.querySelectorAll('.s')];
+const TOTAL=3; // Solo contamos las pantallas de contenido
+const prog=document.getElementById('prog');
+const ctr=document.getElementById('ctr');
+const DARK=new Set(['s1','s4']);
+const navPrev=document.getElementById('nav-prev');
+const navNext=document.getElementById('nav-next');
+let cur=0;
+
+document.querySelectorAll('.eyebrow').forEach(el=>el.classList.add('anim','d1'));
+document.querySelectorAll('.h1').forEach(el=>el.classList.add('anim','d2'));
+document.querySelectorAll('.body').forEach(el=>el.classList.add('anim','d3'));
+document.querySelectorAll('.rule').forEach(el=>el.classList.add('anim','d3'));
+document.querySelectorAll('.checks,.stat-row,.pivot,.pw-list').forEach(el=>el.classList.add('anim','d4'));
+
+function activate(idx){
+  secs.forEach((s,i)=>{
+    s.classList.remove('s--active','s--past');
+    if(i<idx)s.classList.add('s--past');
+    else if(i===idx)s.classList.add('s--active');
+  });
+  cur=idx;
+  const isPaywall=idx===3;
+  const displayIdx=isPaywall?TOTAL:idx;
+  prog.style.width=((displayIdx+1)/(TOTAL+1)*100)+'%';
+  ctr.style.display=isPaywall?'none':'block';
+  if(!isPaywall)ctr.textContent=(idx+1)+' / '+TOTAL;
+  ctr.className=DARK.has(secs[idx].id)?'cl':'cd';
+  navPrev.hidden=idx===0;
+  navPrev.className=DARK.has(secs[idx].id)?'cl':'cd';
+  navNext.hidden=isPaywall;
+  if(!isPaywall){
+    navNext.textContent=idx===TOTAL-1?'Ver qué sigue →':'Siguiente →';
+  }
+  secs[idx].scrollTop=0;
+  secs[idx].classList.add('visible');
+  secs[idx].querySelectorAll('.anim').forEach(el=>el.classList.add('visible'));
+}
+
+function navigate(dir){
+  const next=cur+dir;
+  if(next>=0&&next<secs.length)activate(next);
+}
+
+activate(0);
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);
+});
+
+// Swipe
+let tx=0,ty=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  const dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>40){
+    navigate(dy<0?1:-1);
+  }
+},{passive:true});
+</script>
+</body>
+</html>
